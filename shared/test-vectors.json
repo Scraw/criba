@@ -1,0 +1,210 @@
+{
+  "description": "Casos compartidos por las pruebas de TypeScript (web) y Kotlin (Android). Si cambias la lógica, cambia aquí primero.",
+  "normalize": [
+    { "input": "400123456", "expected": "400123456" },
+    { "input": "+34 400 12 34 56", "expected": "400123456" },
+    { "input": "+34400123456", "expected": "400123456" },
+    { "input": "0034400123456", "expected": "400123456" },
+    { "input": "0034 400-123-456", "expected": "400123456" },
+    { "input": "34400123456", "expected": "400123456" },
+    { "input": "(+34) 600.123.456", "expected": "600123456" },
+    { "input": "tel:+34600123456", "expected": "600123456" },
+    { "input": "+44 400123456", "expected": null },
+    { "input": "+4400123456", "expected": null },
+    { "input": "400", "expected": null },
+    { "input": "4001234567", "expected": null },
+    { "input": "1004", "expected": null },
+    { "input": "", "expected": null },
+    { "input": "   ", "expected": null },
+    { "input": "abc400123456", "expected": null }
+  ],
+  "range": [
+    { "digits": "400", "from": "400000000", "to": "400999999", "count": 1000000, "kind": "COMMERCIAL" },
+    { "digits": "4001", "from": "400100000", "to": "400199999", "count": 100000, "kind": "COMMERCIAL" },
+    { "digits": "600", "from": "600000000", "to": "600999999", "count": 1000000, "kind": "MOBILE" },
+    { "digits": "71", "from": null, "to": null, "count": null, "kind": null },
+    { "digits": "910", "from": "910000000", "to": "910999999", "count": 1000000, "kind": "LANDLINE" },
+    { "digits": "81234", "from": "812340000", "to": "812349999", "count": 10000, "kind": "LANDLINE" },
+    { "digits": "900123", "from": "900123000", "to": "900123999", "count": 1000, "kind": "FREEPHONE" },
+    { "digits": "800", "from": "800000000", "to": "800999999", "count": 1000000, "kind": "FREEPHONE" },
+    { "digits": "500", "from": "500000000", "to": "500999999", "count": 1000000, "kind": "OTHER" },
+    { "digits": "400123456", "from": "400123456", "to": "400123456", "count": 1, "kind": "COMMERCIAL" },
+    { "digits": "4001234567", "from": null, "to": null, "count": null, "kind": null }
+  ],
+  "decide": [
+    {
+      "name": "prefijo 400 rechaza",
+      "number": "+34 400 12 34 56",
+      "filters": [{ "digits": "400", "action": "REJECT", "enabled": true }],
+      "allowlist": [], "hiddenAction": "OFF",
+      "expected": { "verdict": "REJECT", "reason": "FILTER", "filter": "400", "number": "400123456" }
+    },
+    {
+      "name": "prefijo 400 silencia",
+      "number": "0034400999000",
+      "filters": [{ "digits": "400", "action": "SILENCE", "enabled": true }],
+      "allowlist": [], "hiddenAction": "OFF",
+      "expected": { "verdict": "SILENCE", "reason": "FILTER", "filter": "400", "number": "400999000" }
+    },
+    {
+      "name": "sin coincidencia deja pasar",
+      "number": "600123456",
+      "filters": [{ "digits": "400", "action": "REJECT", "enabled": true }],
+      "allowlist": [], "hiddenAction": "OFF",
+      "expected": { "verdict": "ALLOW", "reason": "NO_MATCH", "filter": null, "number": "600123456" }
+    },
+    {
+      "name": "gana el filtro más largo",
+      "number": "400123456",
+      "filters": [
+        { "digits": "400", "action": "SILENCE", "enabled": true },
+        { "digits": "400123", "action": "REJECT", "enabled": true }
+      ],
+      "allowlist": [], "hiddenAction": "OFF",
+      "expected": { "verdict": "REJECT", "reason": "FILTER", "filter": "400123", "number": "400123456" }
+    },
+    {
+      "name": "fuera del filtro largo aplica el corto",
+      "number": "400999000",
+      "filters": [
+        { "digits": "400123", "action": "REJECT", "enabled": true },
+        { "digits": "400", "action": "SILENCE", "enabled": true }
+      ],
+      "allowlist": [], "hiddenAction": "OFF",
+      "expected": { "verdict": "SILENCE", "reason": "FILTER", "filter": "400", "number": "400999000" }
+    },
+    {
+      "name": "filtro desactivado no aplica",
+      "number": "400123456",
+      "filters": [{ "digits": "400", "action": "REJECT", "enabled": false }],
+      "allowlist": [], "hiddenAction": "OFF",
+      "expected": { "verdict": "ALLOW", "reason": "NO_MATCH", "filter": null, "number": "400123456" }
+    },
+    {
+      "name": "filtro largo desactivado deja actuar al corto",
+      "number": "400123456",
+      "filters": [
+        { "digits": "400", "action": "SILENCE", "enabled": true },
+        { "digits": "400123", "action": "REJECT", "enabled": false }
+      ],
+      "allowlist": [], "hiddenAction": "OFF",
+      "expected": { "verdict": "SILENCE", "reason": "FILTER", "filter": "400", "number": "400123456" }
+    },
+    {
+      "name": "lista blanca gana a los filtros",
+      "number": "+34400123456",
+      "filters": [{ "digits": "400", "action": "REJECT", "enabled": true }],
+      "allowlist": ["400123456"], "hiddenAction": "OFF",
+      "expected": { "verdict": "ALLOW", "reason": "ALLOWLIST", "filter": null, "number": "400123456" }
+    },
+    {
+      "name": "número exacto de 9 cifras",
+      "number": "612345678",
+      "filters": [{ "digits": "612345678", "action": "REJECT", "enabled": true }],
+      "allowlist": [], "hiddenAction": "OFF",
+      "expected": { "verdict": "REJECT", "reason": "FILTER", "filter": "612345678", "number": "612345678" }
+    },
+    {
+      "name": "número extranjero no se filtra",
+      "number": "+44 400123456",
+      "filters": [{ "digits": "400", "action": "REJECT", "enabled": true }],
+      "allowlist": [], "hiddenAction": "OFF",
+      "expected": { "verdict": "ALLOW", "reason": "NOT_NATIONAL", "filter": null, "number": null }
+    },
+    {
+      "name": "número corto no se filtra",
+      "number": "1004",
+      "filters": [{ "digits": "100", "action": "REJECT", "enabled": true }],
+      "allowlist": [], "hiddenAction": "OFF",
+      "expected": { "verdict": "ALLOW", "reason": "NOT_NATIONAL", "filter": null, "number": null }
+    },
+    {
+      "name": "oculto con la opción desactivada",
+      "number": null,
+      "filters": [{ "digits": "400", "action": "REJECT", "enabled": true }],
+      "allowlist": [], "hiddenAction": "OFF",
+      "expected": { "verdict": "ALLOW", "reason": "HIDDEN_OFF", "filter": null, "number": null }
+    },
+    {
+      "name": "oculto rechazado",
+      "number": null,
+      "filters": [],
+      "allowlist": [], "hiddenAction": "REJECT",
+      "expected": { "verdict": "REJECT", "reason": "HIDDEN", "filter": null, "number": null }
+    },
+    {
+      "name": "oculto silenciado (cadena vacía)",
+      "number": "",
+      "filters": [],
+      "allowlist": [], "hiddenAction": "SILENCE",
+      "expected": { "verdict": "SILENCE", "reason": "HIDDEN", "filter": null, "number": null }
+    }
+  ],
+  "validate": [
+    {
+      "name": "válido sin avisos",
+      "digits": "400", "action": "REJECT", "filters": [], "allowlist": [],
+      "expected": { "errors": [], "warnings": [] }
+    },
+    {
+      "name": "menos de 3 cifras",
+      "digits": "40", "action": "REJECT", "filters": [], "allowlist": [],
+      "expected": { "errors": ["TOO_SHORT"], "warnings": [] }
+    },
+    {
+      "name": "más de 9 cifras",
+      "digits": "4001234567", "action": "REJECT", "filters": [], "allowlist": [],
+      "expected": { "errors": ["TOO_LONG"], "warnings": [] }
+    },
+    {
+      "name": "caracteres no numéricos",
+      "digits": "40a", "action": "REJECT", "filters": [], "allowlist": [],
+      "expected": { "errors": ["NOT_DIGITS"], "warnings": [] }
+    },
+    {
+      "name": "duplicado",
+      "digits": "400", "action": "SILENCE",
+      "filters": [{ "digits": "400", "action": "REJECT", "enabled": true }], "allowlist": [],
+      "expected": { "errors": ["DUPLICATE"], "warnings": [] }
+    },
+    {
+      "name": "redundante con la misma acción",
+      "digits": "4001", "action": "REJECT",
+      "filters": [{ "digits": "400", "action": "REJECT", "enabled": true }], "allowlist": [],
+      "expected": { "errors": [], "warnings": ["REDUNDANT"] }
+    },
+    {
+      "name": "prioridad sobre uno más corto con otra acción",
+      "digits": "4001", "action": "SILENCE",
+      "filters": [{ "digits": "400", "action": "REJECT", "enabled": true }], "allowlist": [],
+      "expected": { "errors": [], "warnings": ["OVERRIDES_SHORTER"] }
+    },
+    {
+      "name": "contiene filtros más largos",
+      "digits": "400", "action": "REJECT",
+      "filters": [{ "digits": "400123", "action": "SILENCE", "enabled": true }], "allowlist": [],
+      "expected": { "errors": [], "warnings": ["CONTAINS_LONGER"] }
+    },
+    {
+      "name": "afecta a la lista blanca",
+      "digits": "400", "action": "REJECT",
+      "filters": [], "allowlist": ["400123456", "600000000"],
+      "expected": { "errors": [], "warnings": ["ALLOWLIST_IN_RANGE"] }
+    },
+    {
+      "name": "rango de móviles",
+      "digits": "612", "action": "REJECT", "filters": [], "allowlist": [],
+      "expected": { "errors": [], "warnings": ["PERSONAL_RANGE"] }
+    },
+    {
+      "name": "rango de fijos",
+      "digits": "910", "action": "SILENCE", "filters": [], "allowlist": [],
+      "expected": { "errors": [], "warnings": ["PERSONAL_RANGE"] }
+    }
+  ],
+  "validateAllowlist": [
+    { "input": "+34 400 123 456", "allowlist": [], "expected": { "number": "400123456", "errors": [] } },
+    { "input": "400", "allowlist": [], "expected": { "number": null, "errors": ["NOT_FULL_NUMBER"] } },
+    { "input": "400123456", "allowlist": ["400123456"], "expected": { "number": "400123456", "errors": ["DUPLICATE"] } }
+  ]
+}

@@ -1,0 +1,6 @@
+node_modules/
+.DS_Store
+*.log
+
+# Notas y documentos privados (no se suben)
+privado/

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icono de Criba: una C que filtra (diseño 5a). Generado a partir de criba-icon.svg. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:scaleX="0.155" android:scaleY="0.155" android:translateX="14.320" android:translateY="13.390">
+        <path android:fillColor="#FFFFFF" android:pathData="M397.46,208.38 A142,142 0 1 1 243.62,54.54 L245.30,73.70 A106,106 0 1 0 378.30,206.70 Z" />
+        <path android:fillColor="#FFFFFF" android:fillAlpha="0.55" android:pathData="M363.00,70.00 a9,9 0 1 0 18,0 a9,9 0 1 0 -18,0" />
+        <path android:fillColor="#FFFFFF" android:fillAlpha="0.4" android:pathData="M393.00,100.00 a7,7 0 1 0 14,0 a7,7 0 1 0 -14,0" />
+        <path android:fillColor="#FFFFFF" android:fillAlpha="0.4" android:pathData="M333.00,96.00 a7,7 0 1 0 14,0 a7,7 0 1 0 -14,0" />
+        <path android:fillColor="#FFFFFF" android:fillAlpha="1" android:pathData="M196.00,372.00 a14,14 0 1 0 28,0 a14,14 0 1 0 -28,0" />
+        <path android:fillColor="#FFFFFF" android:fillAlpha="1" android:pathData="M242.00,372.00 a14,14 0 1 0 28,0 a14,14 0 1 0 -28,0" />
+        <path android:fillColor="#FFFFFF" android:fillAlpha="1" android:pathData="M288.00,372.00 a14,14 0 1 0 28,0 a14,14 0 1 0 -28,0" />
+        <path android:fillColor="#FFFFFF" android:fillAlpha="0.75" android:pathData="M221.00,412.00 a12,12 0 1 0 24,0 a12,12 0 1 0 -24,0" />
+        <path android:fillColor="#FFFFFF" android:fillAlpha="0.75" android:pathData="M267.00,412.00 a12,12 0 1 0 24,0 a12,12 0 1 0 -24,0" />
+        <path android:fillColor="#FFFFFF" android:fillAlpha="0.5" android:pathData="M246.00,452.00 a10,10 0 1 0 20,0 a10,10 0 1 0 -20,0" />
+    </group>
+</vector>

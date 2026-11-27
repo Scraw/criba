@@ -1,0 +1,51 @@
+name: Release
+
+# Al crear una etiqueta vX.Y.Z se compila el APK firmado y se adjunta a la Release.
+# Necesita estos secretos del repositorio:
+#   KEYSTORE_BASE64   el almacén de claves (.jks) en base64
+#   KEYSTORE_PASSWORD su contraseña
+#   KEY_ALIAS         el alias de la clave
+#   KEY_PASSWORD      la contraseña de la clave
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - working-directory: web
+        run: |
+          npm ci
+          npm test
+          npm run android:sync
+      - name: Recuperar el almacén de claves
+        run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/criba.jks"
+      - name: Compilar el APK firmado
+        working-directory: android
+        env:
+          CRIBA_KEYSTORE: ${{ runner.temp }}/criba.jks
+          CRIBA_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          CRIBA_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          CRIBA_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          ./gradlew --no-daemon testReleaseUnitTest assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk "criba-${GITHUB_REF_NAME}.apk"
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: android/criba-${{ github.ref_name }}.apk
+          generate_release_notes: true

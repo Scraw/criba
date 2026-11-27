@@ -1,0 +1,19 @@
+Criba rejects or silences incoming calls whose number starts with the digits you choose.
+
+Since October 2026, sales calls in Spain must come from numbers starting with 400. With a single filter, "400", Criba stops them from bothering you.
+
+<b>How it works</b>
+<ul>
+<li>Each filter is the first digits of a number (3 to 9). "400" covers 400000000 to 400999999.</li>
+<li>Each filter can reject or silence the call, and Criba explains what each option means.</li>
+<li>Before saving a filter, Criba tells you how many numbers it will block and warns you if the range includes personal mobiles or landlines.</li>
+<li>An allowed list for exceptions inside a range.</li>
+<li>A separate option for hidden numbers.</li>
+<li>History of screened calls, which you can delete fully or partly, and a counter since the date you choose.</li>
+<li>Spanish and English, light, dark or system theme.</li>
+</ul>
+
+<b>Privacy</b>
+Criba has no internet permission, shows no ads and sends no data anywhere. Your contacts do not go through Criba: Android only asks it about calls from numbers that are not in your contacts.
+
+Requires Android 10 or later. WhatsApp, Telegram and other app calls are not screened.

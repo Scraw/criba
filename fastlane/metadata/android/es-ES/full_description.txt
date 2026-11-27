@@ -1,0 +1,19 @@
+Criba rechaza o silencia las llamadas entrantes cuyo número empieza por las cifras que tú elijas.
+
+Desde octubre de 2026, las llamadas comerciales en España deben hacerse desde números que empiezan por 400. Con un solo filtro, "400", Criba deja de molestarte con ellas.
+
+<b>Cómo funciona</b>
+<ul>
+<li>Cada filtro son las primeras cifras de un número (de 3 a 9). "400" abarca del 400000000 al 400999999.</li>
+<li>Cada filtro puede rechazar la llamada o silenciarla, y Criba te explica qué supone cada opción.</li>
+<li>Antes de guardar un filtro, Criba te dice cuántos números va a bloquear y te avisa si el rango incluye móviles o fijos de particulares.</li>
+<li>Lista de números permitidos para excepciones dentro de un rango.</li>
+<li>Opción aparte para números ocultos.</li>
+<li>Historial de llamadas filtradas, que puedes borrar total o parcialmente, y un contador desde la fecha que elijas.</li>
+<li>Español e inglés, tema claro, oscuro o del sistema.</li>
+</ul>
+
+<b>Privacidad</b>
+Criba no tiene permiso de internet, no muestra anuncios y no envía datos a nadie. Tus contactos no pasan por Criba: Android solo le consulta las llamadas de números que no están en tu agenda.
+
+Requiere Android 10 o superior. Las llamadas de WhatsApp, Telegram y otras apps no pasan por el filtro.

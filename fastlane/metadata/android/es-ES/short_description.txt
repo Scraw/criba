@@ -1,0 +1,1 @@
+Rechaza o silencia llamadas por prefijo, como los comerciales del 400.
