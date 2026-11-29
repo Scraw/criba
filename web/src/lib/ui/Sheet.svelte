@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Snippet } from 'svelte'
+  import { onBack } from '../state/back'
 
   let { title, onclose, children, footer }: {
     title: string
@@ -7,6 +8,9 @@
     children: Snippet
     footer?: Snippet
   } = $props()
+
+  // El botón atrás de Android cierra esta ventana antes que cualquier otra cosa.
+  $effect(() => onBack(() => onclose()))
 
   function onkeydown(e: KeyboardEvent) {
     if (e.key === 'Escape') onclose()
@@ -31,14 +35,19 @@
   .backdrop {
     position: fixed;
     inset: 0;
-    background: rgb(0 0 0 / 0.45);
+    background: rgb(0 0 0 / 0.6);
     display: flex;
     align-items: flex-end;
     justify-content: center;
     z-index: 50;
   }
   .sheet {
-    background: var(--bg);
+    background: var(--surface);
+    /* Borde visible para que el recuadro no se confunda con la pantalla de detrás en tema oscuro. */
+    border: 1px solid var(--border);
+    border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--border));
+    border-bottom: 0;
+    box-shadow: 0 -8px 32px rgb(0 0 0 / 0.35);
     width: 100%;
     max-width: 560px;
     max-height: 92vh;
@@ -53,6 +62,7 @@
     }
     .sheet {
       border-radius: 20px;
+      border-bottom: 1px solid color-mix(in srgb, var(--accent) 55%, var(--border));
     }
   }
   header {

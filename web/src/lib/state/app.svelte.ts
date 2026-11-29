@@ -11,6 +11,7 @@ import {
   type ScreeningState,
   type Settings,
 } from '../plugin'
+import { runBack } from './back'
 
 export type Tab = 'home' | 'filters' | 'allowlist' | 'history' | 'settings'
 
@@ -46,6 +47,16 @@ class AppState {
     // Al volver a la app (p. ej. tras el diálogo del rol o tras llamadas filtradas), recargar.
     if (!isDemo) {
       CapApp.addListener('resume', () => void this.refreshAll())
+      // Atrás: cierra la ventana abierta; si no hay, vuelve a Inicio; desde Inicio, sale de la app.
+      // Con un listener registrado, Capacitor ya no hace nada por su cuenta.
+      CapApp.addListener('backButton', () => {
+        if (runBack()) return
+        if (this.tab !== 'home') {
+          this.tab = 'home'
+          return
+        }
+        void CapApp.minimizeApp()
+      })
     }
   }
 
