@@ -20,7 +20,8 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
-          node-version: 22
+          # Misma versión exacta que la receta de F-Droid, para que el APK sea reproducible.
+          node-version: 22.23.5
           cache: npm
           cache-dependency-path: web/package-lock.json
       - uses: actions/setup-java@v5
